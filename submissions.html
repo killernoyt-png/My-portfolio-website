@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Submissions</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo-text">Back to Home</a>
+        </div>
+    </header>
+    <main class="container">
+        <h1>Contact Submissions</h1>
+        <div id="submissionsContainer">Loading...</div>
+    </main>
+    <script src="script.js"></script>
+    <script>
+        // Fetch submissions and render a simple table
+        function renderSubmissions(items) {
+            const container = document.getElementById('submissionsContainer');
+            if (!items || items.length === 0) {
+                container.textContent = 'No submissions yet.';
+                return;
+            }
+            const table = document.createElement('table');
+            table.className = 'submissions-table';
+            const thead = document.createElement('thead');
+            thead.innerHTML = '<tr><th>Name</th><th>Email</th><th>Subject</th><th>Message</th></tr>';
+            table.appendChild(thead);
+            const tbody = document.createElement('tbody');
+            items.forEach(item => {
+                const tr = document.createElement('tr');
+                const tdName = document.createElement('td'); tdName.textContent = item.name || '';
+                const tdEmail = document.createElement('td'); tdEmail.textContent = item.email || '';
+                const tdSubject = document.createElement('td'); tdSubject.textContent = item.subject || '';
+                const tdMessage = document.createElement('td'); tdMessage.textContent = item.message || '';
+                tr.append(tdName, tdEmail, tdSubject, tdMessage);
+                tbody.appendChild(tr);
+            });
+            table.appendChild(tbody);
+            container.innerHTML = '';
+            container.appendChild(table);
+        }
+
+        async function loadSubmissions() {
+            try {
+                const resp = await fetch('get_submissions.php');
+                const data = await resp.json();
+                renderSubmissions(data);
+            } catch (err) {
+                document.getElementById('submissionsContainer').textContent = 'Failed to load submissions.';
+                console.error(err);
+            }
+        }
+
+        loadSubmissions();
+    </script>
+</body>
+</html>

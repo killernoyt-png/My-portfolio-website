@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Vision & Mission - SKSU</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 18px;
+            line-height: 1.6;
+            color: #333;
+            
+            /* Use a generic university background or online image */
+            background-image: url("https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2064&q=80");
+            /* Alternative: url("https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"); */
+            
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        .overlay {
+            background-color: rgba(255, 255, 255, 0.92);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 30px;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-top: 40px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #2c3e50;
+        }
+
+        h1:first-child {
+            margin-top: 0;
+        }
+
+        h4 {
+            font-size: 20px;
+            font-weight: normal;
+            margin-bottom: 30px;
+            color: #34495e;
+            line-height: 1.8;
+        }
+
+        .objectives {
+            text-align: left;
+            margin-top: 40px;
+        }
+
+        .objectives h2 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 25px;
+            color: #2c3e50;
+        }
+
+        ol {
+            padding-left: 30px;
+            counter-reset: item;
+        }
+
+        li {
+            margin-bottom: 15px;
+            padding-left: 10px;
+            position: relative;
+        }
+
+        li:before {
+            content: counter(item) ". ";
+            counter-increment: item;
+            font-weight: bold;
+            color: #3498db;
+            position: absolute;
+            left: -25px;
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #3498db, transparent);
+            margin: 40px 50px;
+        }
+
+        /* Back button styling */
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 8px 16px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background-color: #2980b9;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+                margin: 20px;
+            }
+            
+            h1 {
+                font-size: 28px;
+            }
+            
+            h4 {
+                font-size: 18px;
+            }
+            
+            .objectives h2 {
+                font-size: 24px;
+            }
+            
+            li {
+                margin-bottom: 12px;
+            }
+            
+            hr {
+                margin: 30px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                font-size: 16px;
+            }
+            
+            .container {
+                padding: 20px 15px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            h4 {
+                font-size: 16px;
+            }
+            
+            ol {
+                padding-left: 20px;
+            }
+            
+            li:before {
+                left: -20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="overlay">
+    <div class="container">
+        <!-- Back button to projects page -->
+        <a href="projects.html" class="back-btn">← Back to Projects</a>
+
+        <h1>University Vision</h1>
+        <h4>
+            A leading University in advancing scholarly innovation, multi-cultural convergence,
+            and responsive public service in a borderless Region.
+        </h4>
+
+        <hr>
+
+        <h1>University Mission</h1>
+        <h4>
+            The University shall primarily provide advanced instruction and professional training
+            in science and technology, agriculture, fisheries, education and other related fields
+            of study. It shall also undertake research and extension services, and provide
+            progressive leadership in its areas of specialization.
+        </h4>
+
+        <hr>
+
+        <div class="objectives">
+            <h2>University Objectives</h2>
+            <ol>
+                <li>Enhance competency development, commitment, professionalism, unity, and true spirit of service for public accountability, transparency, and delivery of quality services.</li>
+                <li>Provide relevant programs and professional trainings that respond to the development needs of the region.</li>
+                <li>Strengthen local and international collaborations and partnerships for borderless programs.</li>
+                <li>Develop a strong research culture among faculty and students.</li>
+                <li>Develop and promote environmentally sound and market-driven knowledge and technologies at par with international standards.</li>
+                <li>Promote research-based information and technologies for sustainable development.</li>
+                <li>Enhance resource generation and mobilization to sustain the financial viability of the university.</li>
+            </ol>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
